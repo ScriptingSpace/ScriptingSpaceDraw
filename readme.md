@@ -64,7 +64,7 @@ import { DrawDashboard } from '@scripting-space/draw';
 ```bash
 yarn install
 yarn dev        # vite dev server
-yarn test       # vitest run (jsdom)
+yarn test       # vitest run (happy-dom)
 yarn typecheck  # tsc --noEmit
 yarn build      # vite build → dist/ (deployable Pages app only)
 ```
