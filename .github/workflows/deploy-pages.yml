@@ -41,8 +41,8 @@ jobs:
               with:
                   node-version: 24
 
-            # Plain install (no --frozen-lockfile): the lockfile is generated
-            # in CI until it is committed after the first successful install
+            # Plain install: the lockfile is generated in CI until it is
+            # committed after the first successful install
             - name: Install dependencies
               run: yarn install
 
