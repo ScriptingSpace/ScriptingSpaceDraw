@@ -6,8 +6,9 @@
 // as tools themselves are plugin"):
 //
 // - A TOOL is a plugin that registers a DrawToolDefinition into this
-//   registry. The definition carries: the display label, an SVG icon path,
-//   a keyboard shortcut, and the tool's pointer-interaction handlers.
+//   registry. The definition carries: the display label, an SVG icon
+//   (inner markup sourced from @rightless/icons), a keyboard shortcut, and
+//   the tool's pointer-interaction handlers.
 // - The TOOLBAR plugin (plugins/features/toolbarPlugin.tsx) is tool-
 //   AGNOSTIC: it renders one button per registered tool by reading the
 //   registry — it owns zero tool knowledge. With zero tools registered it
@@ -46,7 +47,10 @@ export type DrawToolDefinition = {
     id: string;
     // Button label (tooltip / aria-label)
     label: string;
-    // SVG path data for the button icon (24×24 viewbox)
+    // SVG INNER markup for the button icon (everything between <svg> and
+    // </svg> on a 24×24 grid — e.g. the @rightless/icons ICON_* constants).
+    // The toolbar (plugins/features/toolbarPlugin.tsx) injects it into its
+    // own 18px / 24-viewBox svg shell; it is NOT a bare path `d` string.
     icon: string;
     // Keyboard shortcut (event.code) — optional. The toolRouter listens for
     // it and activates the tool.

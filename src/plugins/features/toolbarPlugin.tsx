@@ -98,16 +98,19 @@ const ToolButtonInstance = ({
             onClick={onToggle}
             data-testid={`tool-${label.toLowerCase()}`}
         >
-            {/* The icon — inline SVG path from the tool definition */}
-            <svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-                <path
-                    d={icon}
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                />
-            </svg>
+            {/* The icon — inner-SVG markup from the tool definition
+                (@rightless/icons ICON_* constants), injected into this
+                shell: same 18px box + 24×24 viewBox as before, so the
+                geometry scale is unchanged. The markup carries its own
+                presentation attributes (currentColor stroke per element),
+                which inherit the button's text color. */}
+            <svg
+                width={18}
+                height={18}
+                viewBox="0 0 24 24"
+                fill="none"
+                dangerouslySetInnerHTML={{ __html: icon }}
+            />
         </ToolButton>
     );
 };

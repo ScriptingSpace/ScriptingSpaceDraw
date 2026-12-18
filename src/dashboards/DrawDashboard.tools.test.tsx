@@ -86,6 +86,31 @@ describe('toolbar — the tool-agnostic bar', () => {
         expect(screen.queryByTestId('tool-pen')).toBeNull();
     });
 
+    it('renders the tool icons from @rightless/icons inside the 18px svg shell', () => {
+        render(<DrawDashboard />);
+
+        // The toolbar shell is unchanged (18px box, 24×24 viewBox); the icon
+        // CONTENT is rightless inner markup injected per button:
+        // - circle → ICON_CIRCLE (strokeCircle 12,12 r=9)
+        // - rectangle → ICON_RECTANGLE (strokeRect 4,5 16×14, sharp corners)
+        // - line → ICON_LINE (path 'M4 20L20 4')
+        const circleIcon = screen.getByTestId('tool-circle').querySelector('svg');
+        expect(circleIcon?.getAttribute('width')).toBe('18');
+        expect(circleIcon?.getAttribute('height')).toBe('18');
+        expect(circleIcon?.getAttribute('viewBox')).toBe('0 0 24 24');
+        expect(circleIcon?.querySelector('circle')?.getAttribute('r')).toBe('9');
+        expect(circleIcon?.querySelector('circle')?.getAttribute('cx')).toBe('12');
+
+        const rectIcon = screen.getByTestId('tool-rectangle').querySelector('svg rect');
+        expect(rectIcon?.getAttribute('x')).toBe('4');
+        expect(rectIcon?.getAttribute('y')).toBe('5');
+        expect(rectIcon?.getAttribute('width')).toBe('16');
+        expect(rectIcon?.getAttribute('height')).toBe('14');
+
+        const linePath = screen.getByTestId('tool-line').querySelector('svg path');
+        expect(linePath?.getAttribute('d')).toBe('M4 20L20 4');
+    });
+
     it('activates a tool on click and deactivates on second click', () => {
         render(<DrawDashboard />);
         const surface = stubSurfaceRect();

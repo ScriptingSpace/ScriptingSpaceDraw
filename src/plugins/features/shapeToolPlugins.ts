@@ -60,6 +60,7 @@
 // toolRouter.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { ICON_CIRCLE, ICON_LINE, ICON_RECTANGLE } from '@rightless/icons';
 import {
     createCircleShape,
     createCurveShape,
@@ -75,12 +76,13 @@ import type { DrawPoint, DrawShape } from '../../functions/shapes';
 import { mountOf } from '../core/DrawPluginRegistry';
 import type { DrawPlugin, DrawPluginContext } from '../core';
 
-// Icons (24×24 viewbox paths)
-const CIRCLE_ICON = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z';
-const RECT_ICON = 'M4 5h16v14H4z';
-// Line icon — a straight diagonal (the tool's shortest-path default; the
-// middle node that bends it is an invisible affordance)
-const LINE_ICON = 'M4 20L20 4';
+// Icons — @rightless/icons geometry (24×24 grid, inner-SVG markup; the
+// toolbar renders it inside its own 18px / 24-viewBox svg shell). The
+// family constants mirror this app's former local path data:
+// ICON_CIRCLE = ring r=9 at (12,12), ICON_RECTANGLE = the 16×14 box
+// (4,5)-(20,19), ICON_LINE = the 'M4 20L20 4' diagonal (the tool's
+// shortest-path default; the middle node that bends it is an invisible
+// affordance). Cross-reference: toolbarPlugin.tsx (the svg shell).
 
 // The shared drag-draft writer — sets the draft shape for the current drag,
 // STAMPED with the active ink (context.drawing().color). Raw geometry in,
@@ -232,7 +234,7 @@ export const circleToolPlugin = mountOf(
         context.tools.register({
             id: 'circle',
             label: 'Circle',
-            icon: CIRCLE_ICON,
+            icon: ICON_CIRCLE,
             shortcut: 'KeyC',
             handlers: {
                 onDragStart: (start: DrawPoint) => {
@@ -281,7 +283,7 @@ export const rectangleToolPlugin = mountOf(
         context.tools.register({
             id: 'rectangle',
             label: 'Rectangle',
-            icon: RECT_ICON,
+            icon: ICON_RECTANGLE,
             shortcut: 'KeyR',
             handlers: {
                 onDragStart: (start: DrawPoint) => {
@@ -334,7 +336,7 @@ export const lineToolPlugin = mountOf(
         context.tools.register({
             id: 'line',
             label: 'Line',
-            icon: LINE_ICON,
+            icon: ICON_LINE,
             shortcut: 'KeyL',
             handlers: {
                 onDragStart: (start: DrawPoint) => {
